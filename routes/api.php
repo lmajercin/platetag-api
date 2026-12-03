@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\BrowseController;
 use App\Http\Controllers\Api\DeviceController;
 use App\Http\Controllers\Api\BugReportController;
 use App\Http\Controllers\Api\CollectionController;
+use App\Http\Controllers\Api\DiplomaticSpotsController;
 use App\Http\Controllers\Api\GameController;
 use App\Http\Controllers\Api\GroupController;
 use App\Http\Controllers\Api\GroupInviteController;
@@ -124,6 +125,10 @@ Route::prefix('v1')->group(function () {
         Route::get('auth/collection',                     [CollectionController::class, 'index']);
         Route::get('auth/collection/locations',            [CollectionController::class, 'locations']);
         Route::get('auth/collection/route-dates',          [CollectionController::class, 'routeDates']);
+        // B-34: Codes Spotter — diplomatic plate code tracking (throttle:api = 120/min per R-6)
+        Route::get('auth/collection/diplomatic-spots/{plateId}',       [DiplomaticSpotsController::class, 'index']);
+        Route::post('auth/collection/diplomatic-spots',                 [DiplomaticSpotsController::class, 'store']);
+        Route::delete('auth/collection/diplomatic-spots/{plateId}/{code}', [DiplomaticSpotsController::class, 'destroy']);
         Route::get('auth/stats',                          [CollectionController::class, 'stats']);
         Route::get('auth/badges',                         [CollectionController::class, 'badges']);
         Route::patch('auth/collection/{id}/notes',        [CollectionController::class, 'updateNotes']);
