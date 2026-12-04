@@ -13,12 +13,12 @@ applyTo: "app/**/*.php, routes/**/*.php, database/**/*.php, config/**/*.php"
 - `plates_react` is a retired legacy project. **OFF LIMITS.** Do not read from, write to, or reference it.
 - `plates_react/tools/prod_sync.py` — **BANNED.** Wiped production database on May 9, 2026.
 
-## Current State (as of 2026-11-11)
+## Current State (as of 2026-12-03)
 
-- Production DB: plates=10,427 | series=261 | regions=100 | categories=18
-- Last content sync: 2026-11-23 (IDs 10937–10944: IN - Wrecker, OK - Handicapped, OK - School District, MS - Permanent, IN - FedEx Freight, IN - Schneider, IN - Swift, LA - Commercial)
+- Production DB: plates=10,434 | series=261 | regions=100 | categories=17
+- Last content sync: 2026-12-02 (IDs 10432–10434: TN - Commercial Truck, US-Fed - Consul, US-Fed - Diplomat)
 - **Vision tagging backfill:** ✅ **CONCLUDED 2026-07-22**
-- Mobile app: **Build 92 (v1.10.0) LIVE BOTH STORES.** 🤖 Android published 2026-11-13 (Play Submission 28). 🍏 iOS published 2026-11-14 12:22 PM. iOS EAS `6e551935`, Android `1c2f473e`.
+- Mobile app: **Build 93 (v1.11.0) SUBMITTED BOTH STORES 2026-12-03.** ⏳ 🍏 iOS EAS `f27cdefd` — Waiting for Review (ASC `98a68bec`). ⏳ 🤖 Android EAS `e3db8132` — Play Production in review. Next build: 94.
 - **Groups API:** ✅ **LIVE on production** (deployed 2026-10-12 + Build 91 additions). All migrations current through Build 91: `groups`, `group_members`, `group_discoveries`, `games`, `user_devices`, widen-country-columns.
 - **Build 92 backend additions (deployed 2026-11-12):** `GET /plates/{id}/rarity` (collector_count + rarity_tier, 4 tiers: undiscovered/ultra_rare/rare/common). `GET /auth/collection/locations` extended: `?date=`, `?search`, `?region_id` params. `GET /auth/collection/route-dates` (new — distinct pinned discovery dates). `GET /auth/stats` `by_region` adds `total_plates` per region (pre-loaded lookup, PHP sort — production MySQL rejects aggregate alias in ORDER BY). Stats ORDER BY bug: `SQLSTATE[42S22] Reference 'unique_plates' not supported (reference to group function)` — fixed by removing SQL ORDER BY and sorting in PHP.
 - **Build 91 backend additions (deployed 2026-10-27):** `user_devices` table, `POST /auth/devices` endpoint, `FinalizeRallies` Artisan command (`rallies:finalize`, scheduled midnight), B-31 rally plate count window fix in `GroupLeaderboardController`, US+CA BOTH mode (63-region support), `Game::finalizeRally()` extracted method.
