@@ -343,9 +343,11 @@ class PlatesController extends Controller
             $request->filled('longitude') ? (float) $request->input('longitude') : null,
         );
         $badgesEarned = $newBadges->map(fn($b) => [
-            'id'   => $b->id,
-            'name' => $b->name,
-            'icon' => $b->icon,
+            'id'          => $b->id,
+            'name'        => $b->name,
+            'icon'        => $b->icon,
+            'description' => $b->description,
+            'type'        => $b->type,
         ])->values();
 
         return response()->json([
