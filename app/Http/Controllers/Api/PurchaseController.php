@@ -198,8 +198,9 @@ class PurchaseController extends Controller
      * If RC returns HTTP 200 but empty entitlement after all retries, we return
      * ['valid' => false, 'reason' => 'propagation_timeout'] — NEVER grant premium.
      *
-     * Security note: The RevenueCat SDK confirms the entitlement client-side (PaywallModal
-     * line 86) before this endpoint is ever called by the app. If this endpoint sees empty
+     * Security note: This endpoint is the sole validator — no client-side entitlement
+     * pre-check exists in the app (removed 2026-12-06; it caused valid purchases to be
+     * rejected before this endpoint was ever called). If this endpoint sees empty
      * entitlements after all retries, it means either RC is genuinely unavailable or the
      * request did not originate from a legitimate purchase flow. Reject and direct the user
      * to tap "Restore purchase", which forces a fresh RC sync.
@@ -299,8 +300,8 @@ class PurchaseController extends Controller
 
         // RC returned HTTP 200 on every attempt but no entitlement was visible after
         // the full retry window. Do NOT grant premium.
-        // The RevenueCat SDK confirms the entitlement client-side before this endpoint
-        // is called by the app — if the server still sees nothing after 6 seconds, the
+        // No client-side pre-check exists — this endpoint is the sole validator.
+        // If the server still sees nothing after 6 seconds (~3 retries), the
         // request either did not originate from a real purchase or RC is genuinely slow.
         // Instruct the user to tap "Restore purchase" which forces a fresh RC sync.
         return ['valid' => false, 'reason' => 'propagation_timeout'];
